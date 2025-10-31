@@ -133,11 +133,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Trivy
-        run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
-      - name: Generate SBOM (FS)
-        run: trivy sbom --format cyclonedx --output sbom.cdx.json .
+      - name: Generate SBOM (FS) with Trivy Action
+        uses: aquasecurity/trivy-action@0.20.0
+        with:
+          scan-type: "fs"
+          format: "cyclonedx"
+          output: "sbom.cdx.json"
+          ignore-unfixed: true
+          severity: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL" # не влияет на SBOM, но ок
+          exit-code: "0" # sbom всегда генерится, не валим job
       - uses: actions/upload-artifact@v4
         with:
           name: sbom-cyclonedx
