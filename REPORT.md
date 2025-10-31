@@ -42,3 +42,4 @@
 - Добавить автоматический CodeQL анализ (Static analysis).
 - Интегрировать уведомления в Telegram или Slack.
 - Включить Code Scanning в GitHub для отображения SARIF в “Security → Code scanning alerts”.
+✅ Обновление через UI суббота,  1 ноября 2025 г. 00:52:43 (+06)
