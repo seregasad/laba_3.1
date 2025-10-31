@@ -58,7 +58,9 @@ jobs:
       - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@v2
         with:
-          leaks_args: --redact --report-format sarif --report-path results.sarif
+          args: --redact --report-format sarif --report-path results.sarif
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           name: gitleaks-sarif
